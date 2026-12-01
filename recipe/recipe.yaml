@@ -1,7 +1,6 @@
 schema_version: 1
 
 context:
-  python_min: "3.11"
   version: "0.3.2"
 
 package:
@@ -25,7 +24,7 @@ requirements:
     - pip
   run:
     - python >=${{ python_min }}
-    - httpx >=0.24.0
+    - httpx2 >=2.0.0
     - orjson
     - cryptography >=41.0.0
 
@@ -34,7 +33,9 @@ tests:
       imports:
         - signurlarity
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: Lightweight library to presign URLs compatible with boto3
